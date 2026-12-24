@@ -2,6 +2,21 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+/* 새 주소로 자동 이동. 이 페이지에서 쓰던 글이 임시저장돼 있으면 이동하지 않고 이어서 쓰게 합니다. */
+(function(){
+  var to = 'https://theloginlab.co.kr/miusae/', q = location.search;
+  try {
+    if (localStorage.getItem('miusae-round2-draft')) return;
+    if (!/[?&]utm_/.test(q)){
+      var u = JSON.parse(localStorage.getItem('miusae-round2-utm') || 'null'), p = new URLSearchParams(q);
+      if (u) Object.keys(u).forEach(function(k){ if (u[k]) p.set(k, u[k]); });
+      q = p.toString() ? '?' + p.toString() : '';
+    }
+  } catch (e) {}
+  location.replace(to + q);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>미우새 공모전 2기 | LOGIN LAB</title>
